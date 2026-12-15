@@ -1,8 +1,16 @@
 <?php
-$DB_HOST = '[DB_HOST]';
-$DB_NAME = '[DB_NAME]';
-$DB_USER = '[DB_USER]';
-$DB_PASS = '[DB_PASS]';
+$DB_HOST = getenv('DB_HOST');
+$DB_NAME = getenv('DB_NAME');
+$DB_USER = getenv('DB_USER');
+$DB_PASS = getenv('DB_PASS');
+
+
+foreach ([$DB_HOST, $DB_NAME, $DB_USER, $DB_PASS] as $value) {
+    if ($value === false || $value === '') {
+        http_response_code(500);
+        exit('Database configuration is missing.');
+    }
+}
 
 try {
     $pdo = new PDO(
